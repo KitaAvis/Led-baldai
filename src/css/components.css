@@ -1023,3 +1023,7 @@
     word-break: keep-all;
   }
 }
+
+/* Privatumo politikos nuoroda poraštėje */
+.footer__link { color: inherit; text-decoration: underline; text-decoration-color: var(--c-line-gold); text-underline-offset: 3px; }
+.footer__link:hover, .footer__link:focus-visible { color: var(--c-gold-2); }
