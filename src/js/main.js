@@ -18,24 +18,26 @@ const media = {
 const video = initHeroVideo(media);
 initScroll({ video, ...media });
 
-// Užklausos forma: siunčiama be perkrovimo; šaltinis (utm iš reklamos) prisegamas prie laiško.
+// Užklausos forma → Google forma (no-cors: atsakymo neperskaitome, todėl sėkmė = užklausa nuėjo be tinklo klaidos).
+// Šaltinis (utm iš reklamos) — paslėptame lauke; „svetaine“ — spąstai robotams (žmogus jo nemato).
 const uzk = document.getElementById('uzklausa');
 if (uzk) {
   const msg = uzk.querySelector('.uzk__msg');
-  uzk.elements['Šaltinis'].value = (location.search.slice(1) || 'tiesiogiai').slice(0, 200);
-  if (location.search.includes('aciu')) msg.textContent = 'Ačiū! Užklausą gavome — paskambinsime.';
+  const ACIU = 'Ačiū! Užklausą gavome — paskambinsime.';
+  uzk.elements['entry.660127415'].value = (location.search.slice(1) || 'tiesiogiai').slice(0, 200);
   uzk.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = uzk.querySelector('button');
+    const data = new FormData(uzk);
+    const robotas = data.get('svetaine');
+    data.delete('svetaine');
     btn.disabled = true;
     msg.textContent = 'Siunčiama…';
     try {
-      const r = await fetch(uzk.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-        method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(uzk),
-      });
-      if (!r.ok) throw new Error(r.status);
+      if (!robotas) await fetch(uzk.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
       uzk.reset();
-      msg.textContent = 'Ačiū! Užklausą gavome — paskambinsime.';
+      uzk.elements['entry.660127415'].value = (location.search.slice(1) || 'tiesiogiai').slice(0, 200);
+      msg.textContent = ACIU;
     } catch {
       msg.textContent = 'Nepavyko išsiųsti. Paskambinkite: +370 622 36796.';
     } finally {

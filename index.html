@@ -254,33 +254,30 @@
         </div>
       </div>
 
-      <!-- Užklausos forma: laiškas į manobaldai.info@gmail.com per FormSubmit (be paskyros ir raktų).
-           Pirmą kartą FormSubmit atsiunčia aktyvavimo laišką — jį patvirtinti tame pašte. Be JS — įprastas POST su grįžimu. -->
-      <form class="container uzk" id="uzklausa" action="https://formsubmit.co/manobaldai.info@gmail.com" method="POST">
+      <!-- Užklausos forma → Google forma „LED Baldai — užklausos iš svetainės“ (manobaldai.info@gmail.com paskyra):
+           atsakymai — formos skiltyje „Atsakymai“, apie kiekvieną — laiškas į tą paštą. entry.N — formos laukų ID.
+           (FormSubmit 12-08 neveikė — 521.) Be JS forma siunčiama tiesiai į Google. -->
+      <form class="container uzk" id="uzklausa" action="https://docs.google.com/forms/d/e/1FAIpQLSd0eY0mDtx-Foac5qsOQGMrDijSN8tvUIiLsYG-NVo_7HT0NQ/formResponse" method="POST">
         <h3 class="uzk__title">Užklausa</h3>
         <p class="uzk__lead">Parašykite, ko reikia, — paskambinsime ir sutarsime matavimą.</p>
         <fieldset class="uzk__chips">
           <legend>Ką planuojate?</legend>
-          <label><input type="radio" name="Ką planuoja" value="Virtuvę" required> Virtuvę</label>
-          <label><input type="radio" name="Ką planuoja" value="Spintą"> Spintą</label>
-          <label><input type="radio" name="Ką planuoja" value="Kitus baldus"> Kitus baldus</label>
+          <label><input type="radio" name="entry.2040399845" value="Virtuvę" required> Virtuvę</label>
+          <label><input type="radio" name="entry.2040399845" value="Spintą"> Spintą</label>
+          <label><input type="radio" name="entry.2040399845" value="Kitus baldus"> Kitus baldus</label>
         </fieldset>
         <div class="uzk__row">
-          <label class="uzk__f">Vardas<input name="Vardas" autocomplete="given-name" required maxlength="60"></label>
-          <label class="uzk__f">Telefonas<input name="Telefonas" type="tel" autocomplete="tel" inputmode="tel" required
+          <label class="uzk__f">Vardas<input name="entry.246806066" autocomplete="given-name" required maxlength="60"></label>
+          <label class="uzk__f">Telefonas<input name="entry.152444677" type="tel" autocomplete="tel" inputmode="tel" required
             pattern="[+0-9 ()-]{8,20}" placeholder="+370"></label>
-          <label class="uzk__f">Vietovė<select name="Vietovė" required>
+          <label class="uzk__f">Vietovė<select name="entry.784861400" required>
             <option value="">Pasirinkite</option><option>Šiauliai</option><option>Šiaulių r.</option>
             <option>Radviliškis / Radviliškio r.</option><option>Kita</option></select></label>
         </div>
-        <label class="uzk__f">Žinutė (nebūtina)<textarea name="Žinutė" rows="3" maxlength="1500"
+        <label class="uzk__f">Žinutė (nebūtina)<textarea name="entry.588327316" rows="3" maxlength="1500"
           placeholder="Pvz. kampinė virtuvė, apie 3 m, norime iki vasario"></textarea></label>
-        <input type="hidden" name="_subject" value="Nauja užklausa — ledbaldai.lt">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://ledbaldai.lt/?aciu#uzklausa">
-        <input type="hidden" name="Šaltinis" value="">
-        <input type="text" name="_honey" class="uzk__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="entry.660127415" value="">
+        <input type="text" name="svetaine" class="uzk__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="uzk__end">
           <button class="btn btn--primary" type="submit">Siųsti užklausą</button>
           <p class="uzk__note">Duomenis naudojame tik atsakyti į užklausą. <a href="/privatumas/">Privatumo politika</a></p>
