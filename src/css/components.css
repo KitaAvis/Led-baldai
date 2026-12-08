@@ -810,6 +810,66 @@
 }
 
 /* ══════════════════════════════════════════════
+   UŽKLAUSOS FORMA — tamsūs laukai, auksinė linija fokuse
+   ══════════════════════════════════════════════ */
+
+.uzk {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--sp-block);
+  padding-top: var(--sp-block);
+  border-top: 1px solid var(--c-line);
+  display: grid;
+  gap: 1.5rem;
+  max-width: 56rem;
+  scroll-margin-top: 6rem;
+}
+
+.uzk__title {
+  font-family: var(--f-display);
+  font-variation-settings: 'wdth' 110;
+  font-weight: 560;
+  font-size: var(--fs-h3);
+}
+
+.uzk__lead, .uzk__note { color: var(--c-ink-2); }
+.uzk__note { font-size: var(--fs-small); }
+.uzk__note a { color: var(--c-gold-2); text-decoration: underline; text-underline-offset: 3px; }
+
+.uzk__chips { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.uzk__chips legend, .uzk__f { font-size: var(--fs-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-muted); }
+.uzk__chips legend { margin-bottom: 0.75rem; }
+.uzk__chips label {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  padding: 0.7em 1.2em; border: 1px solid var(--c-line); cursor: pointer;
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+.uzk__chips input { accent-color: var(--c-gold); }
+.uzk__chips label:has(:checked) { border-color: var(--c-gold); color: var(--c-gold-3); }
+
+.uzk__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+
+.uzk__f { display: grid; gap: 0.5rem; }
+.uzk__f input, .uzk__f select, .uzk__f textarea {
+  font: inherit; font-size: var(--fs-body); letter-spacing: 0; text-transform: none;
+  color: var(--c-ink); background: rgba(13, 12, 11, 0.5);
+  border: 1px solid var(--c-line); border-radius: 0; padding: 0.85em 1em;
+  transition: border-color var(--t-fast);
+}
+.uzk__f select option { background: var(--c-bg-2); }
+.uzk__f :focus-visible { outline: none; border-color: var(--c-gold); }
+.uzk__f textarea { resize: vertical; }
+
+.uzk__end { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; }
+.uzk__hp { position: absolute; left: -9999px; }
+.uzk__msg { min-height: 1.5em; color: var(--c-gold-3); }
+
+@media (max-width: 768px) {
+  .uzk__row { grid-template-columns: 1fr; }
+  .uzk__end .btn { width: 100%; }
+}
+
+/* ══════════════════════════════════════════════
    FOOTER
    ══════════════════════════════════════════════ */
 
