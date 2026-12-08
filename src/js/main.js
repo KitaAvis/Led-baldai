@@ -21,7 +21,10 @@ initScroll({ video, ...media });
 // Svetainės įvykiai be slapukų → Google forma „LED Baldai — svetainės įvykiai“ (manobaldai.info@gmail.com).
 // Siunčiama tik įvykio vardas ir šaltinis (nuorodos parametrai, pvz. s=meta) — jokių asmens duomenų.
 // sendBeacon nueina ir tada, kai paspaudus „Skambinti“ / WhatsApp naršyklė išeina iš puslapio.
-const SALTINIS = (location.search.slice(1) || 'tiesiogiai').slice(0, 200);
+// fbclid (Facebook prideda kiekvienam paspaudimui) išmetamas — kitaip kiekvienas reklamos lankytojas tampa atskiru šaltiniu.
+const q = new URLSearchParams(location.search);
+q.delete('fbclid');
+const SALTINIS = (q.toString() || 'tiesiogiai').slice(0, 200);
 const ivykis = (vardas) => navigator.sendBeacon?.(
   'https://docs.google.com/forms/d/e/1FAIpQLSfJtU0kGF7dbuYuGwX7pXBUeLuXpMsb3Xwh0OPvrFELmS3V_g/formResponse',
   new URLSearchParams({ 'entry.1309846224': vardas, 'entry.1523272559': SALTINIS }));
