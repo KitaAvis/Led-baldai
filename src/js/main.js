@@ -18,13 +18,29 @@ const media = {
 const video = initHeroVideo(media);
 initScroll({ video, ...media });
 
+// Svetainės įvykiai be slapukų → Google forma „LED Baldai — svetainės įvykiai“ (manobaldai.info@gmail.com).
+// Siunčiama tik įvykio vardas ir šaltinis (nuorodos parametrai, pvz. s=meta) — jokių asmens duomenų.
+// sendBeacon nueina ir tada, kai paspaudus „Skambinti“ / WhatsApp naršyklė išeina iš puslapio.
+const SALTINIS = (location.search.slice(1) || 'tiesiogiai').slice(0, 200);
+const ivykis = (vardas) => navigator.sendBeacon?.(
+  'https://docs.google.com/forms/d/e/1FAIpQLSfJtU0kGF7dbuYuGwX7pXBUeLuXpMsb3Xwh0OPvrFELmS3V_g/formResponse',
+  new URLSearchParams({ 'entry.1309846224': vardas, 'entry.1523272559': SALTINIS }));
+ivykis('apsilankymas');
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="tel:"], a[href*="wa.me"]');
+  if (a) ivykis(a.href.startsWith('tel:') ? 'skambinti' : 'whatsapp');
+});
+
 // Užklausos forma → Google forma (no-cors: atsakymo neperskaitome, todėl sėkmė = užklausa nuėjo be tinklo klaidos).
 // Šaltinis (utm iš reklamos) — paslėptame lauke; „svetaine“ — spąstai robotams (žmogus jo nemato).
 const uzk = document.getElementById('uzklausa');
 if (uzk) {
   const msg = uzk.querySelector('.uzk__msg');
   const ACIU = 'Ačiū! Užklausą gavome — paskambinsime.';
-  uzk.elements['entry.660127415'].value = (location.search.slice(1) || 'tiesiogiai').slice(0, 200);
+  uzk.elements['entry.660127415'].value = SALTINIS;
+  // „pamatė formą“ — vieną kartą, kai forma bent pusiau ekrane (rodo, kiek nuslenka iki jos)
+  const ziuri = new IntersectionObserver(([x]) => { if (x.isIntersecting) { ivykis('pamate_forma'); ziuri.disconnect(); } }, { threshold: 0.5 });
+  ziuri.observe(uzk);
   uzk.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = uzk.querySelector('button');
@@ -34,9 +50,12 @@ if (uzk) {
     btn.disabled = true;
     msg.textContent = 'Siunčiama…';
     try {
-      if (!robotas) await fetch(uzk.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
+      if (!robotas) {
+        await fetch(uzk.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
+        ivykis('forma_issiusta');
+      }
       uzk.reset();
-      uzk.elements['entry.660127415'].value = (location.search.slice(1) || 'tiesiogiai').slice(0, 200);
+      uzk.elements['entry.660127415'].value = SALTINIS;
       msg.textContent = ACIU;
     } catch {
       msg.textContent = 'Nepavyko išsiųsti. Paskambinkite: +370 622 36796.';
